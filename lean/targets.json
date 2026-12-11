@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192526-0AA0-SharpHyperplaneProjectionRatiosOfNestedConvexBodies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$ and every $t\\in[0,1]$, consider all compact convex sets $K\\subseteq L\\subseteq\\mathbb R^k$ of fixed volume ratio $\\operatorname{vol}_k(K)/\\operatorname{vol}_k(L)=t$ and all hyperplanes $H$ through the origin. Write $P_H$ for orthogonal projection onto $H$.\n\nThe conjecture asserts that the least possible value of\n$$\n\\frac{\\operatorname{vol}_H(P_H K)}{\\operatorname{vol}_H(P_H L)}\n$$\nis the unique $c\\in[0,1]$ satisfying\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$\nThus the bound applies to every such pair and hyperplane, and for each $k$ and $t$ some pair and hyperplane attain it.",
+          "title": "Conjecture Eleven on the sharp hyperplane projection bound for nested convex bodies",
+          "value": "The conjecture identifies the smallest fraction of projected volume that an inner convex body can retain at each ambient dimension and each prescribed volume ratio."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$ 和每个 $t\\in[0,1]$，考虑所有满足固定体积比 $\\operatorname{vol}_k(K)/\\operatorname{vol}_k(L)=t$ 的紧凸集 $K\\subseteq L\\subseteq\\mathbb R^k$，以及所有过原点的超平面 $H$。记 $P_H$ 为到 $H$ 的正交投影。\n\n猜想断言，投影体积比\n$$\n\\frac{\\operatorname{vol}_H(P_H K)}{\\operatorname{vol}_H(P_H L)}\n$$\n的最小值是满足下式的唯一 $c\\in[0,1]$：\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$\n该下界对每组这样的凸集和超平面都成立。对每组 $k$ 和 $t$，都有某对凸集及某个超平面使下界取到。",
+          "title": "嵌套凸体超平面投影体积比尖锐下界的猜想十一",
+          "value": "猜想给出在每个环境维数与给定原体积比下，内凸体的正交投影占外凸体投影体积的最小比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timo Simnacher",
+          "Jakub Czartowski",
+          "Konrad Szymański",
+          "Karol Życzkowski"
+        ],
+        "locator": "Appendix C, page eleven of the first arXiv version, Conjecture Eleven, Equations C Two and C Three, and Figure Six.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the conjecture, proved the planar case in Proposition Ten, and described an attaining construction in Figure Six using a cone and a cylindrical part with a smaller cone.",
+        "revision": "3f551bda0600ef3e463089048d15ed31751f4f86",
+        "sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735"
+      },
+      "state": "preparing",
+      "target_digest": "9f4d8cc0af15d5f23d2aff459b193fb6df89a8432f383320f1fa17385df8f663"
+    }
+  }
 }
