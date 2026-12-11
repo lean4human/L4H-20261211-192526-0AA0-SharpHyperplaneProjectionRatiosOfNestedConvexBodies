@@ -24,6 +24,30 @@
           "value": "猜想给出在每个环境维数与给定原体积比下，内凸体的正交投影占外凸体投影体积的最小比例。"
         }
       },
+      "review": {
+        "boundary_cases": "The planar formula agrees with Proposition Ten. An inner point attains zero and an equal pair attains one. Positive ambient volume and compact convexity rule out proper inclusion at equal volume.",
+        "correspondence": {
+          "conclusion": "The equation determines the bound in the unit interval. The least element predicate states a universal lower bound and the existence of an attaining pair.",
+          "correspondence": "Subtracting one from the ambient dimension gives the coefficient and denominator of the exponent in Equation C Three. An orthogonal coordinate change preserves all admissible ratios.",
+          "definitions": "The paper uses compact convex sets and projection onto an orthogonal complement. Lean gives Euclidean coordinates and the corresponding Lebesgue volumes.",
+          "hypotheses": "The projected dimension is positive and the prescribed ambient ratio is in the closed unit interval. The pair is nested, compact and convex. Positive outer ambient volume entails positive outer projected volume.",
+          "reviewer": "site-review-0wTV-uoa3Hc_NG7BjbDj_XWw7SaG6FqUoZ_wokD6mPo",
+          "scope": "This target covers the four original authors’ numbered hyperplane conjecture and its tightness assertion. The preceding general codimension question has a separate original locator and topic.",
+          "source_statement": "Appendix C, page ten, poses the general projection question. Conjecture Eleven on page eleven gives the proposed hyperplane bound, its defining equation and tightness."
+        },
+        "dependencies": "The target imports Mathlib for Euclidean spaces, convexity, compactness, volume, real powers and least elements. Euclidean isometries preserve volumes and projection of an ambient ball gives a ball of positive intrinsic volume.",
+        "domains": "The ambient dimension starts at two. The prescribed ambient ratio and the candidate minimum are in the closed real unit interval. The compact sets and projected images have finite measure.",
+        "evidence": {
+          "audit_sha256": "effb49f76124d21fb1fbe14ee1c802ad1a796986ba633908925690b7823cd335",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85c060286546830865fec8c87df1471e77ee380b791d0bc8d63e324723621e62"
+        },
+        "nonvacuity": "An outer unit box and an inner box shortened along the discarded coordinate realize every prescribed ambient ratio. The scalar relation has one solution for every such ratio.",
+        "preparer": "site-publication-3f551bda0600ef3e463089048d15ed31751f4f86",
+        "reviewer": "site-review-0wTV-uoa3Hc_NG7BjbDj_XWw7SaG6FqUoZ_wokD6mPo",
+        "source_sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735",
+        "target_digest": "9f4d8cc0af15d5f23d2aff459b193fb6df89a8432f383320f1fa17385df8f663"
+      },
       "source": {
         "authors": [
           "Timo Simnacher",
@@ -37,7 +61,7 @@
         "revision": "3f551bda0600ef3e463089048d15ed31751f4f86",
         "sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f4d8cc0af15d5f23d2aff459b193fb6df89a8432f383320f1fa17385df8f663"
     }
   }
