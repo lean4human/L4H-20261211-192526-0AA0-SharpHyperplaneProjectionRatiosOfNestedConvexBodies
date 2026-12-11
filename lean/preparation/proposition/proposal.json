@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$ and every $t\\in[0,1]$",
+      "id": "dimensions",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    let Ambient := EuclideanSpace ℝ (Fin (n + 1))\n    let Hyperplane := EuclideanSpace ℝ (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 2$ and every $t\\in[0,1]$, consider all compact convex sets $K\\subseteq L\\subseteq\\mathbb R^k$ of fixed volume ratio $\\operatorname{vol}_k(K)/\\operatorname{vol}_k(L)=t$ and all hyperplanes $H$ through the origin. Write $P_H$ for orthogonal projection onto $H$.",
+      "id": "eligible-pairs",
+      "lean_fragment": "        IsLeast {r : ℝ | ∃ K L : Set Ambient,\n          IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n          0 < ambientVolume L ∧ 0 < projectedVolume (project '' L) ∧\n          ambientVolume K / ambientVolume L = t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all hyperplanes $H$ through the origin. Write $P_H$ for orthogonal projection onto $H$.",
+      "id": "orthogonal-projection",
+      "lean_fragment": "    let project : Ambient → Hyperplane :=\n      fun x => WithLp.toLp 2 (fun i : Fin n => x i.castSucc)\n    let ambientVolume : Set Ambient → ℝ := fun s => (MeasureTheory.volume s).toReal\n    let projectedVolume : Set Hyperplane → ℝ := fun s => (MeasureTheory.volume s).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbol $\\operatorname{vol}_k$ denotes Euclidean Lebesgue volume on $\\mathbb R^k$, and $\\operatorname{vol}_H$ denotes the induced $(k-1)$-dimensional Euclidean Lebesgue volume on $H$. The outer set $L$ has positive $k$-dimensional volume, so its projection onto every such $H$ has positive $(k-1)$-dimensional volume. The inner set $K$ may have zero $k$-dimensional volume.",
+      "id": "euclidean-volumes",
+      "lean_fragment": "    let ambientVolume : Set Ambient → ℝ := fun s => (MeasureTheory.volume s).toReal\n    let projectedVolume : Set Hyperplane → ℝ := fun s => (MeasureTheory.volume s).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the unique $c\\in[0,1]$ satisfying\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$",
+      "id": "equation-and-interval",
+      "lean_fragment": "    ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n      ∃ c : ℝ, 0 ≤ c ∧ c ≤ 1 ∧\n        t = c * (1 + (n : ℝ) * (1 - Real.rpow c (1 / (n : ℝ)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the least possible value of\n$$\n\\frac{\\operatorname{vol}_H(P_H K)}{\\operatorname{vol}_H(P_H L)}\n$$\nis the unique $c\\in[0,1]$ satisfying\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$\nThus the bound applies to every such pair and hyperplane, and for each $k$ and $t$ some pair and hyperplane attain it.",
+      "id": "lower-bound-and-attainment",
+      "lean_fragment": "        IsLeast {r : ℝ | ∃ K L : Set Ambient,\n          IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n          0 < ambientVolume L ∧ 0 < projectedVolume (project '' L) ∧\n          ambientVolume K / ambientVolume L = t ∧\n          r = projectedVolume (project '' K) / projectedVolume (project '' L)} c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f551bda0600ef3e463089048d15ed31751f4f86",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the exact minimum in each ambient dimension and for each prescribed original volume ratio. It requires a lower bound for every admissible pair and an example attaining the bound.",
+      "credit": "Timo Simnacher, Jakub Czartowski, Konrad Szymański and Karol Życzkowski posed the conjecture. They proved the planar case in Proposition Ten and described an attaining cone and cylinder configuration in Figure Six.",
+      "motivation": "The paper asks how much of an inner convex body’s relative volume can be lost when both bodies are projected onto a hyperplane. This geometric question arises when discarding measurements in the study of separable numerical ranges.",
+      "statement": "For every integer $k\\ge 2$ and every $t\\in[0,1]$, consider all compact convex sets $K\\subseteq L\\subseteq\\mathbb R^k$ of fixed volume ratio $\\operatorname{vol}_k(K)/\\operatorname{vol}_k(L)=t$ and all hyperplanes $H$ through the origin. Write $P_H$ for orthogonal projection onto $H$.\n\nThe conjecture asserts that the least possible value of\n$$\n\\frac{\\operatorname{vol}_H(P_H K)}{\\operatorname{vol}_H(P_H L)}\n$$\nis the unique $c\\in[0,1]$ satisfying\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$\nThus the bound applies to every such pair and hyperplane, and for each $k$ and $t$ some pair and hyperplane attain it.",
+      "title": "Conjecture Eleven on the sharp hyperplane projection bound for nested convex bodies"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出每个环境维数与每个指定原体积比下的精确最小值，要求所有容许配对满足普遍下界，同时存在达到该下界的配对。",
+      "credit": "Timo Simnacher、Jakub Czartowski、Konrad Szymański 和 Karol Życzkowski 提出猜想，在命题十中证明平面情形，并在图六描述由锥体和圆柱构成的取等构型。",
+      "motivation": "论文研究可分数值域时，删减测量对应低维投影，由此问一对嵌套凸集正交投影到超平面后，内集相对外集的体积比例最低能降到多少。",
+      "statement": "对每个整数 $k\\ge 2$ 和每个 $t\\in[0,1]$，考虑所有满足固定体积比 $\\operatorname{vol}_k(K)/\\operatorname{vol}_k(L)=t$ 的紧凸集 $K\\subseteq L\\subseteq\\mathbb R^k$，以及所有过原点的超平面 $H$。记 $P_H$ 为到 $H$ 的正交投影。\n\n猜想断言，投影体积比\n$$\n\\frac{\\operatorname{vol}_H(P_H K)}{\\operatorname{vol}_H(P_H L)}\n$$\n的最小值是满足下式的唯一 $c\\in[0,1]$：\n$$\nt=c\\left[1+(k-1)\\left(1-c^{1/(k-1)}\\right)\\right].\n$$\n该下界对每组这样的凸集和超平面都成立。对每组 $k$ 和 $t$，都有某对凸集及某个超平面使下界取到。",
+      "title": "嵌套凸体超平面投影体积比尖锐下界的猜想十一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192526-0AA0-SharpHyperplaneProjectionRatiosOfNestedConvexBodies",
+  "review_scope": {
+    "boundary_cases": "The planar formula agrees with Proposition Ten. An inner point attains zero and an equal pair attains one. Positive ambient volume and compact convexity rule out proper inclusion at equal volume.",
+    "correspondence": {
+      "conclusion": "The equation determines the bound in the unit interval. The least element predicate states a universal lower bound and the existence of an attaining pair.",
+      "correspondence": "Subtracting one from the ambient dimension gives the coefficient and denominator of the exponent in Equation C Three. An orthogonal coordinate change preserves all admissible ratios.",
+      "definitions": "The paper uses compact convex sets and projection onto an orthogonal complement. Lean gives Euclidean coordinates and the corresponding Lebesgue volumes.",
+      "hypotheses": "The projected dimension is positive and the prescribed ambient ratio is in the closed unit interval. The pair is nested, compact and convex. Positive outer ambient volume entails positive outer projected volume.",
+      "reviewer": "site-review-0wTV-uoa3Hc_NG7BjbDj_XWw7SaG6FqUoZ_wokD6mPo",
+      "scope": "This target covers the four original authors’ numbered hyperplane conjecture and its tightness assertion. The preceding general codimension question has a separate original locator and topic.",
+      "source_statement": "Appendix C, page ten, poses the general projection question. Conjecture Eleven on page eleven gives the proposed hyperplane bound, its defining equation and tightness."
+    },
+    "dependencies": "The target imports Mathlib for Euclidean spaces, convexity, compactness, volume, real powers and least elements. Euclidean isometries preserve volumes and projection of an ambient ball gives a ball of positive intrinsic volume.",
+    "domains": "The ambient dimension starts at two. The prescribed ambient ratio and the candidate minimum are in the closed real unit interval. The compact sets and projected images have finite measure.",
+    "nonvacuity": "An outer unit box and an inner box shortened along the discarded coordinate realize every prescribed ambient ratio. The scalar relation has one solution for every such ratio.",
+    "preparer": "site-publication-3f551bda0600ef3e463089048d15ed31751f4f86",
+    "reviewer": "site-review-0wTV-uoa3Hc_NG7BjbDj_XWw7SaG6FqUoZ_wokD6mPo",
+    "source_sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735",
+    "target_digest": "9f4d8cc0af15d5f23d2aff459b193fb6df89a8432f383320f1fa17385df8f663"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timo Simnacher",
+      "Jakub Czartowski",
+      "Konrad Szymański",
+      "Karol Życzkowski"
+    ],
+    "locator": "Appendix C, page eleven of the first arXiv version, Conjecture Eleven, Equations C Two and C Three, and Figure Six.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the conjecture, proved the planar case in Proposition Ten, and described an attaining construction in Figure Six using a cone and a cylindrical part with a smaller cone.",
+    "revision": "3f551bda0600ef3e463089048d15ed31751f4f86",
+    "sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735"
+  },
+  "source_digest": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735",
+  "sources": {
+    "README.md": {
+      "sha256": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let Ambient := EuclideanSpace ℝ (Fin (n + 1))\n    let Hyperplane := EuclideanSpace ℝ (Fin n)\n    let project : Ambient → Hyperplane :=\n      fun x => WithLp.toLp 2 (fun i : Fin n => x i.castSucc)\n    let ambientVolume : Set Ambient → ℝ := fun s => (MeasureTheory.volume s).toReal\n    let projectedVolume : Set Hyperplane → ℝ := fun s => (MeasureTheory.volume s).toReal\n    ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n      ∃ c : ℝ, 0 ≤ c ∧ c ≤ 1 ∧\n        t = c * (1 + (n : ℝ) * (1 - Real.rpow c (1 / (n : ℝ)))) ∧\n        IsLeast {r : ℝ | ∃ K L : Set Ambient,\n          IsCompact K ∧ IsCompact L ∧ Convex ℝ K ∧ Convex ℝ L ∧ K ⊆ L ∧\n          0 < ambientVolume L ∧ 0 < projectedVolume (project '' L) ∧\n          ambientVolume K / ambientVolume L = t ∧\n          r = projectedVolume (project '' K) / projectedVolume (project '' L)} c\n",
+    "state": "preparing",
+    "target_digest": "9f4d8cc0af15d5f23d2aff459b193fb6df89a8432f383320f1fa17385df8f663"
+  },
+  "target_id": "proposition"
+}

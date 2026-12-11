@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The planar instance is projection to a line. The formula takes a positive projected dimension even in this smallest instance.",
+      "clause": "dimensions",
+      "conclusion": "The conjecture is required separately for every ambient dimension, beginning in the plane.",
+      "definitions": "The finite Euclidean spaces have respectively one more coordinate and the chosen number of coordinates.",
+      "dependencies": "The dimensions use natural numbers and finite real Euclidean spaces from Mathlib.",
+      "hypotheses": "Positivity of the projected dimension gives a nonzero denominator in the exponent.",
+      "nonvacuity": "Compact convex boxes of positive ambient and projected volume exist in every dimension covered.",
+      "quantifiers": "Every ambient integer dimension at least two is one more than the positive natural dimension quantified in Lean.",
+      "scope_and_credit": "The four authors formulate the general dimensional hyperplane conjecture after the planar proof in Appendix C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner set may be lower dimensional at ratio zero and may equal the outer set at ratio one.",
+      "clause": "eligible-pairs",
+      "conclusion": "The displayed set of projected ratios includes precisely the values from eligible pairs in the coordinate model.",
+      "definitions": "Both sets lie in the same ambient real Euclidean space and the first is contained in the second.",
+      "dependencies": "The conditions use Mathlib compactness, real convexity, set inclusion and ambient Euclidean volume.",
+      "hypotheses": "The outer ambient volume must be positive and the quotient must equal the prescribed ratio. Compactness gives finite volume.",
+      "nonvacuity": "A compact unit outer box and an inner box shortened along the discarded coordinate by the prescribed ratio realize every ambient ratio, including a slice at zero.",
+      "quantifiers": "Every compact convex pair meeting the volume ratio requirement contributes to the set of ratios for the prescribed parameters.",
+      "scope_and_credit": "The sets agree with the original compact convex bodies in the opening of Appendix C and Conjecture Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the planar instance the map has a one dimensional kernel and takes values on a line.",
+      "clause": "orthogonal-projection",
+      "conclusion": "The sets of possible projected ratios before and after the orthogonal coordinate change agree at each prescribed ambient ratio.",
+      "definitions": "The map keeps the first coordinates and expresses orthogonal projection in the Euclidean space of the projected dimension.",
+      "dependencies": "The coordinate model uses finite Euclidean coordinates and invariance of intrinsic and ambient volume under orthogonal isometries.",
+      "hypotheses": "An orthogonal isometry sends the normal direction to the last coordinate axis and preserves compactness, convexity, inclusion and both volumes.",
+      "nonvacuity": "The hyperplane perpendicular to the last coordinate axis exists in every allowed dimension.",
+      "quantifiers": "Every hyperplane through the origin can be modeled by the same coordinate projection after rotating or reflecting the pair.",
+      "scope_and_credit": "The projection is the orthogonal complement construction on page ten specialized to one direction in Conjecture Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero inner ambient volume is permitted. The projected inner volume can be zero as well.",
+      "clause": "euclidean-volumes",
+      "conclusion": "Each quotient uses the volume in its indicated dimension and has a positive finite denominator.",
+      "definitions": "Mathlib volume on the two Euclidean spaces gives their Lebesgue volumes. The target takes the real value of each finite measure.",
+      "dependencies": "Mathlib supplies Euclidean volume and the conversion to real numbers. Finite measure follows from compactness.",
+      "hypotheses": "A compact convex outer set of positive ambient volume has interior. Projection maps an ambient ball in its interior to a hyperplane ball of positive volume.",
+      "nonvacuity": "Full dimensional compact boxes have positive volumes in both spaces and projections of compact sets are compact.",
+      "quantifiers": "The volume definitions apply to every eligible set in the ambient space and to each of their projected images.",
+      "scope_and_credit": "The two Euclidean measures express the different volume dimensions in Equations C Two and C Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function is continuous at zero and one and takes the endpoint values zero and one. The exponent at a zero base is positive.",
+      "clause": "equation-and-interval",
+      "conclusion": "The equality matches Equation C Three. The derivative on the open unit interval is the ambient dimension multiplied by one minus the root, which is positive there.",
+      "definitions": "The bound raised to the reciprocal of the positive projected dimension is the radical in Equation C Three.",
+      "dependencies": "Mathlib real powers express the radical using a real exponent and the scalar constraint otherwise uses real arithmetic.",
+      "hypotheses": "Both scalar values lie in the closed unit interval and the projected dimension is positive.",
+      "nonvacuity": "Continuity, strict increase and the endpoint values imply existence and uniqueness of the equation solution at every prescribed ratio.",
+      "quantifiers": "Each prescribed ambient volume ratio in the closed unit interval has a candidate bound in the same interval.",
+      "scope_and_credit": "The root equation is attributed to the four authors at Equation C Three on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The planar instance gives the square root bound in Equation C One. A point attains the zero endpoint and an equal pair attains the unit endpoint.",
+      "clause": "lower-bound-and-attainment",
+      "conclusion": "The projected ratio is at least the bound in Equation C Two. Membership adds the tightness assertion following Equation C Three.",
+      "definitions": "The least element predicate combines membership in the displayed set with being a lower bound for that set.",
+      "dependencies": "Mathlib IsLeast requires both membership and the lower bound inequality on every element of the ratio set.",
+      "hypotheses": "The attaining witnesses satisfy the same compactness, convexity, inclusion and volume requirements as every pair covered by the bound.",
+      "nonvacuity": "Figure Six illustrates the attaining cone and cylinder construction, and both endpoints have direct admissible examples.",
+      "quantifiers": "At every prescribed dimension and ambient ratio the same lower bound works for all admissible pairs and is attained by at least one pair.",
+      "scope_and_credit": "The original authors state the conjecture and its attainment, and they prove the planar instance in Proposition Ten.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85c060286546830865fec8c87df1471e77ee380b791d0bc8d63e324723621e62",
+  "repository": "lean4human/L4H-20261211-192526-0AA0-SharpHyperplaneProjectionRatiosOfNestedConvexBodies",
+  "reviewer_operation": "site-review-0wTV-uoa3Hc_NG7BjbDj_XWw7SaG6FqUoZ_wokD6mPo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the compact nested sets and orthogonal projections described on page ten of Appendix C. In Conjecture Eleven the ambient dimension and prescribed ambient ratio are universal. Equation C Two gives the direction of the bound and Equation C Three determines its unique scalar value. The tightness sentence following that equation supplies the attainment obligation. The target makes the quotient denominators positive and covers the endpoint and planar instances. The general codimension question and the two qubit conjecture have separate original locations.",
+  "source_digest": "a061016c0857c6b4a9938ebd898d94827ac300a507e8209208d4aa9a20186735",
+  "target_id": "proposition"
+}
